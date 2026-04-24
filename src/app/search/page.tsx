@@ -76,7 +76,7 @@ export default async function SearchPage({
       description={
         query
           ? `Results for "${query}"`
-          : "Browse the latest posts across every task."
+          : "Search the archive across every supported task and surface."
       }
       actions={
         <form action="/search" className="flex w-full gap-2 sm:w-auto">
@@ -88,8 +88,8 @@ export default async function SearchPage({
             <Input
               name="q"
               defaultValue={query}
-              placeholder="Search across tasks..."
-              className="h-11 pl-9"
+              placeholder="Search tags, subjects, creators, or titles"
+              className="h-11 border-white/10 bg-white/[0.06] pl-9 text-white placeholder:text-slate-400"
             />
           </div>
           <Button type="submit" className="h-11">
@@ -107,8 +107,8 @@ export default async function SearchPage({
           })}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border p-10 text-center text-muted-foreground">
-          No matching posts yet.
+        <div className="rounded-[2rem] border border-dashed border-white/14 bg-white/[0.03] p-12 text-center text-slate-300">
+          No matching posts yet. Try a broader keyword or browse the latest image stream instead.
         </div>
       )}
     </PageShell>

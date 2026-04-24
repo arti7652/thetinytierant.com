@@ -1,10 +1,10 @@
 export const siteIdentity = {
   code: process.env.NEXT_PUBLIC_SITE_CODE || 'qscr5xr29e',
   name: process.env.NEXT_PUBLIC_SITE_NAME || 'Thetinytierant',
-  tagline: process.env.NEXT_PUBLIC_SITE_TAGLINE || 'Image Sharing platform',
+  tagline: process.env.NEXT_PUBLIC_SITE_TAGLINE || 'Visual archive and image discovery',
   description:
     process.env.NEXT_PUBLIC_SITE_DESCRIPTION ||
-    'A visual discovery platform for image-led posts, galleries, and creative media browsing.',
+    'An image-first platform for browsing galleries, visual collections, and media-led posts through a richer discovery experience.',
   domain: process.env.NEXT_PUBLIC_SITE_DOMAIN || 'thetinytierant.com',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://thetinytierant.com',
   ogImage: process.env.NEXT_PUBLIC_SITE_OG_IMAGE || '/og-default.png',

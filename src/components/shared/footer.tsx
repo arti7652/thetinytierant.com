@@ -62,16 +62,33 @@ export function Footer() {
 
   if (recipe.footer === 'minimal-footer') {
     return (
-      <footer className="border-t border-[#d7deca] bg-[#f4f6ef] text-[#1f2617]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <footer className="border-t border-white/8 bg-[linear-gradient(180deg,#0b0f16_0%,#080b11_100%)] text-white">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
           <div>
-            <p className="text-lg font-semibold">{SITE_CONFIG.name}</p>
-            <p className="mt-1 text-sm text-[#56604b]">{SITE_CONFIG.description}</p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-300">
+              <Sparkles className="h-3.5 w-3.5 text-[#beff5b]" />
+              Visual archive
+            </div>
+            <p className="mt-4 text-2xl font-semibold">{SITE_CONFIG.name}</p>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300">{SITE_CONFIG.description}</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/images" className="rounded-full bg-[#beff5b] px-4 py-2 text-sm font-semibold text-[#09101a] hover:bg-[#d2ff8d]">
+                Explore images
+              </Link>
+              <Link href="/search" className="rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-white/[0.08]">
+                Search archive
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 lg:justify-end">
             {enabledTasks.slice(0, 5).map((task) => (
-              <Link key={task.key} href={task.route} className="rounded-lg border border-[#d7deca] bg-white px-3 py-2 text-sm font-medium text-[#1f2617] hover:bg-[#ebefdf]">
+              <Link key={task.key} href={task.route} className="rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-sm font-medium text-slate-100 hover:bg-white/[0.08]">
                 {task.label}
+              </Link>
+            ))}
+            {['/about', '/register', '/login'].map((href) => (
+              <Link key={href} href={href} className="rounded-full border border-white/10 bg-transparent px-4 py-2 text-sm font-medium text-slate-300 hover:border-white/20 hover:text-white">
+                {href === '/about' ? 'About' : href === '/register' ? 'Join' : 'Sign in'}
               </Link>
             ))}
           </div>

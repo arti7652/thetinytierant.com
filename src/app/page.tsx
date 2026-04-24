@@ -114,14 +114,14 @@ function getEditorialTone() {
 
 function getVisualTone() {
   return {
-    shell: 'bg-[#07101f] text-white',
-    panel: 'border border-white/10 bg-[rgba(11,18,31,0.78)] shadow-[0_28px_80px_rgba(0,0,0,0.35)]',
-    soft: 'border border-white/10 bg-white/6',
+    shell: 'bg-[radial-gradient(circle_at_top_left,rgba(190,255,91,0.12),transparent_22%),radial-gradient(circle_at_top_right,rgba(255,159,95,0.1),transparent_18%),linear-gradient(180deg,#090d14_0%,#10151e_100%)] text-white',
+    panel: 'border border-white/10 bg-[rgba(12,16,24,0.84)] shadow-[0_28px_90px_rgba(0,0,0,0.36)] backdrop-blur-xl',
+    soft: 'border border-white/10 bg-white/[0.05]',
     muted: 'text-slate-300',
     title: 'text-white',
-    badge: 'bg-[#8df0c8] text-[#07111f]',
-    action: 'bg-[#8df0c8] text-[#07111f] hover:bg-[#77dfb8]',
-    actionAlt: 'border border-white/10 bg-white/6 text-white hover:bg-white/10',
+    badge: 'bg-[#beff5b] text-[#09101a]',
+    action: 'bg-[#beff5b] text-[#09101a] hover:bg-[#d2ff8d]',
+    actionAlt: 'border border-white/10 bg-white/[0.05] text-white hover:bg-white/[0.08]',
   }
 }
 
@@ -345,52 +345,113 @@ function EditorialHome({ primaryTask, articlePosts, supportTasks }: { primaryTas
 
 function VisualHome({ primaryTask, imagePosts, profilePosts, articlePosts }: { primaryTask?: EnabledTask; imagePosts: SitePost[]; profilePosts: SitePost[]; articlePosts: SitePost[] }) {
   const tone = getVisualTone()
-  const gallery = imagePosts.length ? imagePosts.slice(0, 5) : articlePosts.slice(0, 5)
+  const gallery = imagePosts.length ? imagePosts.slice(0, 6) : articlePosts.slice(0, 6)
   const creators = profilePosts.slice(0, 3)
+  const lead = gallery[0]
+  const rail = gallery.slice(1, 4)
+  const strip = gallery.slice(4, 6)
 
   return (
     <main className={tone.shell}>
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
-        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
           <div>
             <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] ${tone.badge}`}>
               <ImageIcon className="h-3.5 w-3.5" />
-              Visual publishing system
+              Image sharing platform
             </span>
             <h1 className={`mt-6 max-w-4xl text-5xl font-semibold tracking-[-0.06em] sm:text-6xl ${tone.title}`}>
-              Image-led discovery with creator profiles and a more gallery-like browsing rhythm.
+              Discover images through a darkroom-inspired gallery built for browsing, not clutter.
             </h1>
             <p className={`mt-6 max-w-2xl text-base leading-8 ${tone.muted}`}>{SITE_CONFIG.description}</p>
+            <div className={`mt-8 grid gap-3 rounded-[2rem] p-4 ${tone.panel}`}>
+              <form action="/search" className="grid gap-3 md:grid-cols-[1fr_auto]">
+                <input
+                  type="text"
+                  name="q"
+                  placeholder={siteContent.hero.searchPlaceholder}
+                  className="h-14 rounded-full border border-white/10 bg-white/[0.05] px-5 text-sm text-white placeholder:text-slate-400 outline-none transition focus:border-[#beff5b] focus:ring-2 focus:ring-[#beff5b]/25"
+                />
+                <button type="submit" className="inline-flex h-14 items-center justify-center rounded-full bg-[#beff5b] px-6 text-sm font-semibold text-[#09101a] transition hover:bg-[#d2ff8d]">
+                  Search archive
+                </button>
+              </form>
+              <div className="flex flex-wrap gap-2 text-xs text-slate-300">
+                {['Nature', 'Portraits', 'Textures', 'Travel'].map((item) => (
+                  <Link key={item} href={`/search?q=${encodeURIComponent(item)}`} className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 hover:bg-white/[0.08]">
+                    {item}
+                  </Link>
+                ))}
+              </div>
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={primaryTask?.route || '/images'} className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${tone.action}`}>
                 Open gallery
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/profile" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${tone.actionAlt}`}>
-                Meet creators
+              <Link href="/search" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${tone.actionAlt}`}>
+                Search visuals
               </Link>
             </div>
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              {[
+                ['Immersive layout', 'Larger imagery and calmer captions'],
+                ['Search-first browsing', 'Tags and subjects stay easy to reach'],
+                ['Same core routes', 'Visual treatment changes, logic does not'],
+              ].map(([label, value]) => (
+                <div key={label} className={`rounded-[1.6rem] p-4 ${tone.soft}`}>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">{label}</p>
+                  <p className="mt-3 text-sm leading-6 text-white">{value}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-            {gallery.slice(0, 5).map((post, index) => (
-              <Link
-                key={post.id}
-                href={getTaskHref(resolveTaskKey(post.task, 'image'), post.slug)}
-                className={index === 0 ? `col-span-2 row-span-2 overflow-hidden rounded-[2.4rem] ${tone.panel}` : `overflow-hidden rounded-[1.8rem] ${tone.soft}`}
-              >
-                <div className={index === 0 ? 'relative h-[360px]' : 'relative h-[170px]'}>
-                  <ContentImage src={getPostImage(post)} alt={post.title} fill className="object-cover" />
+          <div className="grid gap-4 lg:grid-cols-[1.12fr_0.88fr]">
+            {lead ? (
+              <Link href={getTaskHref(resolveTaskKey(lead.task, 'image'), lead.slug)} className={`group overflow-hidden rounded-[2.4rem] ${tone.panel}`}>
+                <div className="relative h-[440px]">
+                  <ContentImage src={getPostImage(lead)} alt={lead.title} fill className="object-cover transition duration-700 group-hover:scale-[1.04]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,11,17,0.05)_0%,rgba(8,11,17,0.7)_100%)]" />
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-300">Featured collection</p>
+                    <h2 className="mt-3 max-w-xl text-3xl font-semibold tracking-[-0.04em]">{lead.title}</h2>
+                    <p className="mt-3 max-w-lg text-sm leading-7 text-slate-300">{lead.summary || 'A larger hero surface for image-led discovery and collection browsing.'}</p>
+                  </div>
                 </div>
               </Link>
-            ))}
+            ) : null}
+            <div className="grid gap-4">
+              {rail.map((post) => (
+                <Link key={post.id} href={getTaskHref(resolveTaskKey(post.task, 'image'), post.slug)} className={`group overflow-hidden rounded-[1.9rem] ${tone.soft}`}>
+                  <div className="grid grid-cols-[0.9fr_1.1fr] items-stretch">
+                    <div className="relative min-h-[156px] overflow-hidden">
+                      <ContentImage src={getPostImage(post)} alt={post.title} fill className="object-cover transition duration-700 group-hover:scale-[1.04]" />
+                    </div>
+                    <div className="p-5">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">New visual</p>
+                      <h3 className="mt-3 text-xl font-semibold">{post.title}</h3>
+                      <p className="mt-2 line-clamp-3 text-sm leading-7 text-slate-300">{post.summary || 'Fresh image-led post with a cleaner caption treatment.'}</p>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <div className={`rounded-[2rem] p-7 ${tone.panel}`}>
             <p className="text-xs font-semibold uppercase tracking-[0.24em] opacity-70">Visual notes</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em]">Larger media surfaces, fewer boxes, stronger pacing.</h2>
-            <p className={`mt-4 max-w-2xl text-sm leading-8 ${tone.muted}`}>This product avoids business-directory density and publication framing. The homepage behaves more like a visual board, with profile surfaces and imagery leading the experience.</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em]">Search-led discovery, taller imagery, and less template repetition.</h2>
+            <p className={`mt-4 max-w-2xl text-sm leading-8 ${tone.muted}`}>The homepage now behaves like a gallery product with a strong discovery bar, asymmetric media composition, and tighter product framing around image sharing.</p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {strip.map((post) => (
+                <Link key={post.id} href={getTaskHref(resolveTaskKey(post.task, 'image'), post.slug)} className={`rounded-[1.6rem] p-4 ${tone.soft}`}>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">Collection pick</p>
+                  <h3 className="mt-2 text-lg font-semibold">{post.title}</h3>
+                </Link>
+              ))}
+            </div>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {creators.map((post) => (

@@ -10,6 +10,7 @@ import { CATEGORY_OPTIONS, normalizeCategory } from '@/lib/categories'
 import { taskIntroCopy } from '@/config/site.content'
 import { getFactoryState } from '@/design/factory/get-factory-state'
 import { TASK_LIST_PAGE_OVERRIDE_ENABLED, TaskListPageOverride } from '@/overrides/task-list-page'
+import { cn } from '@/lib/utils'
 
 const taskIcons: Record<TaskKey, any> = {
   listing: Building2,
@@ -29,8 +30,8 @@ const variantShells = {
   'listing-showcase': 'bg-[linear-gradient(180deg,#ffffff_0%,#f4f9ff_100%)]',
   'article-editorial': 'bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.08),transparent_20%),linear-gradient(180deg,#fff8ef_0%,#ffffff_100%)]',
   'article-journal': 'bg-[linear-gradient(180deg,#fffdf9_0%,#f7f1ea_100%)]',
-  'image-masonry': 'bg-[linear-gradient(180deg,#09101d_0%,#111c2f_100%)] text-white',
-  'image-portfolio': 'bg-[linear-gradient(180deg,#07111f_0%,#13203a_100%)] text-white',
+  'image-masonry': 'bg-[radial-gradient(circle_at_top_left,rgba(190,255,91,0.12),transparent_22%),radial-gradient(circle_at_top_right,rgba(255,159,95,0.12),transparent_20%),linear-gradient(180deg,#090d14_0%,#0f141d_100%)] text-white',
+  'image-portfolio': 'bg-[radial-gradient(circle_at_top_right,rgba(190,255,91,0.09),transparent_24%),linear-gradient(180deg,#090d14_0%,#131a24_100%)] text-white',
   'profile-creator': 'bg-[linear-gradient(180deg,#0a1120_0%,#101c34_100%)] text-white',
   'profile-business': 'bg-[linear-gradient(180deg,#f6fbff_0%,#ffffff_100%)]',
   'classified-bulletin': 'bg-[linear-gradient(180deg,#edf3e4_0%,#ffffff_100%)]',
@@ -64,10 +65,10 @@ export async function TaskListPage({ task, category }: { task: TaskKey; category
   const ui = isDark
     ? {
         muted: 'text-slate-300',
-        panel: 'border border-white/10 bg-white/6',
-        soft: 'border border-white/10 bg-white/5',
-        input: 'border-white/10 bg-white/6 text-white',
-        button: 'bg-white text-slate-950 hover:bg-slate-200',
+        panel: 'border border-white/10 bg-white/[0.06] shadow-[0_24px_80px_rgba(0,0,0,0.28)]',
+        soft: 'border border-white/10 bg-white/[0.04]',
+        input: 'border-white/10 bg-white/[0.05] text-white',
+        button: 'bg-[#beff5b] text-[#09101a] hover:bg-[#d2ff8d]',
       }
     : layoutKey.startsWith('article') || layoutKey.startsWith('sbm')
       ? {
@@ -170,18 +171,27 @@ export async function TaskListPage({ task, category }: { task: TaskKey; category
         ) : null}
 
         {layoutKey === 'image-masonry' || layoutKey === 'image-portfolio' ? (
-          <section className="mb-12 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <section className="mb-12 grid gap-6 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
             <div>
               <div className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] ${ui.soft}`}>
-                <Icon className="h-3.5 w-3.5" /> Visual feed
+                <Icon className="h-3.5 w-3.5" /> Visual archive
               </div>
               <h1 className="mt-5 text-5xl font-semibold tracking-[-0.05em]">{taskConfig?.description || 'Latest posts'}</h1>
-              <p className={`mt-5 max-w-2xl text-sm leading-8 ${ui.muted}`}>This surface leans into stronger imagery, larger modules, and more expressive spacing so visual content feels materially different from reading and directory pages.</p>
+              <p className={`mt-5 max-w-2xl text-sm leading-8 ${ui.muted}`}>Browse a darker, gallery-style stream built for image scanning, collection discovery, and stronger media hierarchy instead of generic content feed repetition.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href={taskConfig?.route || '#'} className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${ui.button}`}>Newest images <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/search" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${ui.soft}`}>Search archive</Link>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div className={`min-h-[220px] rounded-[2rem] ${ui.panel}`} />
-              <div className={`min-h-[220px] rounded-[2rem] ${ui.soft}`} />
-              <div className={`col-span-2 min-h-[120px] rounded-[2rem] ${ui.panel}`} />
+              <div className={`min-h-[240px] rounded-[2.2rem] ${ui.panel}`} />
+              <div className={`flex min-h-[240px] flex-col justify-end rounded-[2.2rem] p-6 ${ui.soft}`}>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-400">Browse mode</p>
+                <p className="mt-3 text-2xl font-semibold">Tall cards, quicker scanning, lighter captions.</p>
+              </div>
+              <div className={`col-span-2 flex min-h-[140px] items-end rounded-[2.2rem] p-6 ${ui.panel}`}>
+                <p className="max-w-xl text-sm leading-7 text-slate-300">Every image stays route-accessible through the same logic, but the presentation shifts toward a richer gallery rhythm with more breathing room and less template sameness.</p>
+              </div>
             </div>
           </section>
         ) : null}
@@ -239,13 +249,13 @@ export async function TaskListPage({ task, category }: { task: TaskKey; category
 
         {intro ? (
           <section className={`mb-12 rounded-[2rem] p-6 shadow-[0_18px_50px_rgba(15,23,42,0.06)] sm:p-8 ${ui.panel}`}>
-            <h2 className="text-2xl font-semibold text-foreground">{intro.title}</h2>
+            <h2 className={cn('text-2xl font-semibold', isDark ? 'text-white' : 'text-foreground')}>{intro.title}</h2>
             {intro.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 40)} className={`mt-4 text-sm leading-7 ${ui.muted}`}>{paragraph}</p>
             ))}
             <div className="mt-4 flex flex-wrap gap-4 text-sm">
               {intro.links.map((link) => (
-                <a key={link.href} href={link.href} className="font-semibold text-foreground hover:underline">{link.label}</a>
+                <a key={link.href} href={link.href} className={cn('font-semibold hover:underline', isDark ? 'text-[#beff5b]' : 'text-foreground')}>{link.label}</a>
               ))}
             </div>
           </section>

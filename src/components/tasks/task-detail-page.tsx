@@ -167,6 +167,7 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
   const images = getImageUrls(post, content);
   const mapEmbedUrl = buildMapEmbedUrl(content.latitude, content.longitude, location);
   const isBookmark = task === "sbm" || task === "social";
+  const isImage = task === "image";
   const hideSidebar = isClassified || isArticle || task === "image" || isBookmark;
   const related = (await fetchTaskPosts(task, 6))
     .filter((item) => item.slug !== post.slug)
@@ -248,13 +249,18 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={cn("min-h-screen", isImage ? "bg-[radial-gradient(circle_at_top_left,rgba(190,255,91,0.12),transparent_22%),linear-gradient(180deg,#090d14_0%,#0f141d_100%)] text-white" : "bg-background")}>
       <NavbarShell />
-      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <main className={cn("mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8", isImage ? "pb-16 pt-12" : "")}>
         <SchemaJsonLd data={schemaPayload} />
         <Link
           href={taskConfig?.route || "/"}
-          className="mb-6 inline-flex items-center text-sm text-muted-foreground hover:text-foreground"
+          className={cn(
+            "mb-6 inline-flex items-center text-sm hover:text-foreground",
+            isImage
+              ? "rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-slate-300 hover:bg-white/[0.08] hover:text-white"
+              : "text-muted-foreground"
+          )}
         >
           ← Back to {taskConfig?.label || "posts"}
         </Link>
@@ -316,9 +322,9 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
                   </div>
                 ) : null}
 
-                <div className={cn(isClassified ? "mx-auto w-full max-w-4xl" : "mt-6")}>
-                  <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                    <Badge variant="secondary" className="inline-flex items-center gap-1">
+                <div className={cn(isClassified ? "mx-auto w-full max-w-4xl" : "mt-6", isImage ? "rounded-[2rem] border border-white/10 bg-white/[0.05] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.28)]" : "")}>
+                  <div className={cn("flex flex-wrap items-center gap-3 text-sm", isImage ? "text-slate-300" : "text-muted-foreground")}>
+                    <Badge variant="secondary" className={cn("inline-flex items-center gap-1", isImage ? "border-white/10 bg-[#beff5b] text-[#09101a]" : "")}>
                       <Tag className="h-3.5 w-3.5" />
                       {category}
                     </Badge>
@@ -329,8 +335,11 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
                       </span>
                     )}
                   </div>
-                  <h1 className="mt-4 text-3xl font-semibold text-foreground">{post.title}</h1>
-                  <RichContent html={descriptionHtml} className="mt-3 max-w-3xl" />
+                  {isImage ? (
+                    <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-400">Gallery detail</p>
+                  ) : null}
+                  <h1 className={cn("mt-4 text-3xl font-semibold", isImage ? "text-4xl text-white sm:text-5xl" : "text-foreground")}>{post.title}</h1>
+                  <RichContent html={descriptionHtml} className={cn("mt-3 max-w-3xl", isImage ? "text-slate-300 [&_a]:text-[#beff5b]" : "")} />
                 </div>
               </>
             ) : null}
@@ -479,13 +488,13 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
           {related.length ? (
             <>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-foreground">
+              <h2 className={cn("text-xl font-semibold", isImage ? "text-white" : "text-foreground")}>
                 More in {category}
               </h2>
               {taskConfig?.route && (
                 <Link
                   href={taskConfig.route}
-                  className="text-sm text-muted-foreground hover:text-foreground"
+                  className={cn("text-sm hover:text-foreground", isImage ? "text-slate-300 hover:text-white" : "text-muted-foreground")}
                 >
                   View all
                 </Link>
@@ -502,14 +511,14 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
             </div>
             </>
           ) : null}
-          <nav className="mt-6 rounded-2xl border border-border bg-card/60 p-4">
-            <p className="text-sm font-semibold text-foreground">Related links</p>
+          <nav className={cn("mt-6 rounded-2xl p-4", isImage ? "border border-white/10 bg-white/[0.05]" : "border border-border bg-card/60")}>
+            <p className={cn("text-sm font-semibold", isImage ? "text-white" : "text-foreground")}>Related links</p>
             <ul className="mt-2 space-y-2 text-sm">
               {related.map((item) => (
                 <li key={`link-${item.id}`}>
                   <Link
                     href={buildPostUrl(task, item.slug)}
-                    className="text-primary underline-offset-4 hover:underline"
+                    className={cn("underline-offset-4 hover:underline", isImage ? "text-[#beff5b]" : "text-primary")}
                   >
                     {item.title}
                   </Link>
@@ -519,7 +528,7 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
                 <li>
                   <Link
                     href={taskConfig.route}
-                    className="text-primary underline-offset-4 hover:underline"
+                    className={cn("underline-offset-4 hover:underline", isImage ? "text-[#beff5b]" : "text-primary")}
                   >
                     Browse all {taskConfig.label}
                   </Link>
@@ -528,7 +537,7 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
               <li>
                 <Link
                   href={`/search?q=${encodeURIComponent(category)}`}
-                  className="text-primary underline-offset-4 hover:underline"
+                  className={cn("underline-offset-4 hover:underline", isImage ? "text-[#beff5b]" : "text-primary")}
                 >
                   Search more in {category}
                 </Link>

@@ -2,80 +2,80 @@ import type { TaskKey } from '@/lib/site-config'
 
 export const siteContent = {
   navbar: {
-    tagline: 'Independent reading platform',
+    tagline: 'Image archive and discovery',
   },
   footer: {
-    tagline: 'Stories, resources, and discoverable posts',
+    tagline: 'Browse galleries, creators, and visual collections',
   },
   hero: {
-    badge: 'Latest stories and visuals',
-    title: ['A thoughtful home for', 'stories, visuals, and discovery.'],
+    badge: 'Fresh image drops',
+    title: ['A gallery-first home for', 'visual collections and image discovery.'],
     description:
-      'Explore fresh articles, image-led posts, and discoverable content across the platform through a calmer and clearer browsing experience.',
+      'Explore image-led posts, creator collections, and media-rich galleries through a darker, faster, and more immersive browsing experience.',
     primaryCta: {
-      label: 'Read latest stories',
-      href: '/articles',
-    },
-    secondaryCta: {
-      label: 'Explore visuals',
+      label: 'Open gallery',
       href: '/images',
     },
-    searchPlaceholder: 'Search stories, visuals, listings, and more',
-    focusLabel: 'Focus',
-    featureCardBadge: 'latest cover rotation',
-    featureCardTitle: 'Latest posts shape the visual identity of the homepage.',
+    secondaryCta: {
+      label: 'Search visuals',
+      href: '/search',
+    },
+    searchPlaceholder: 'Search collections, tags, creators, and images',
+    focusLabel: 'Collection focus',
+    featureCardBadge: 'highlighted visual stream',
+    featureCardTitle: 'Recent uploads shape the homepage gallery in real time.',
     featureCardDescription:
-      'Recent images and stories stay at the center of the experience without changing any core platform behavior.',
+      'Fresh visuals stay at the center of the experience without changing any core platform behavior.',
   },
   home: {
     metadata: {
-      title: 'Stories, visuals, and discoverable content',
+      title: 'Image discovery, galleries, and visual collections',
       description:
-        'Explore articles, images, listings, and curated posts through a cleaner reading-first experience.',
-      openGraphTitle: 'Stories, visuals, and discoverable content',
+        'Explore image-led posts, galleries, and creator collections through an immersive archive-style interface.',
+      openGraphTitle: 'Image discovery, galleries, and visual collections',
       openGraphDescription:
-        'Discover articles, visual posts, and connected content through a calmer reading-first experience.',
-      keywords: ['story platform', 'article site', 'visual content', 'content discovery'],
+        'Discover fresh visual posts, curated collections, and gallery-style browsing through an image-first product.',
+      keywords: ['image sharing', 'visual gallery', 'photo discovery', 'creative collections'],
     },
-    introBadge: 'About the platform',
-    introTitle: 'Built for reading, browsing, and connecting different kinds of content.',
+    introBadge: 'Why it feels different',
+    introTitle: 'Built like a visual archive, not a recycled content template.',
     introParagraphs: [
-      'This site brings together article-style reading, visual browsing, and structured discovery so visitors can move naturally between different content types.',
-      'Instead of separating stories, visuals, and supporting resources into disconnected surfaces, the platform keeps them connected in one place with consistent navigation and easier exploration.',
-      'Whether someone starts with a story, an image-led post, a listing, or a resource page, they can keep discovering related content without friction.',
+      'The experience is led by imagery first: taller media surfaces, stronger visual hierarchy, and cleaner spacing that gives every image room to breathe.',
+      'Discovery is organized through tags, creators, search, and collection-style browsing so visitors can move through visual content without the page feeling heavy or repetitive.',
+      'Supporting surfaces still exist across the platform, but the homepage and core navigation now keep image exploration front and center.',
     ],
     sideBadge: 'At a glance',
     sidePoints: [
-      'Reading-first homepage with stronger emphasis on stories and imagery.',
-      'Connected sections for articles, visuals, listings, and supporting resources.',
-      'Cleaner browsing rhythm designed to make exploration feel easier.',
-      'Lightweight interactions that keep the experience fast and readable.',
+      'Gallery-first homepage with large media moments and a search-led top section.',
+      'Visual cards tuned for scanning collections rather than reading generic summaries.',
+      'Supporting routes remain available without taking over the main product story.',
+      'Lightweight motion and high-contrast surfaces keep the site fast and polished.',
     ],
     primaryLink: {
-      label: 'Browse articles',
-      href: '/articles',
+      label: 'Browse images',
+      href: '/images',
     },
     secondaryLink: {
-      label: 'See visuals',
-      href: '/images',
+      label: 'Open search',
+      href: '/search',
     },
   },
   cta: {
     badge: 'Start exploring',
-    title: 'Explore articles, visuals, and resources through one connected experience.',
+    title: 'Browse image-led collections through a sharper and more immersive visual system.',
     description:
-      'Move between articles, image-led posts, listings, and resources through one clearer and more connected visual system.',
+      'Jump into the gallery, search by subject, and move through visual posts without losing the speed or structure of the shared platform.',
     primaryCta: {
-      label: 'Get Started Free',
+      label: 'Create an account',
       href: '/register',
     },
     secondaryCta: {
-      label: 'Contact Sales',
-      href: '/contact',
+      label: 'Open gallery',
+      href: '/images',
     },
   },
   taskSectionHeading: 'Latest {label}',
-  taskSectionDescriptionSuffix: 'Browse the newest posts in this section.',
+  taskSectionDescriptionSuffix: 'Browse the newest posts in this visual stream.',
 } as const
 
 export const taskPageMetadata: Record<Exclude<TaskKey, 'comment' | 'org' | 'social'>, { title: string; description: string }> = {
@@ -92,8 +92,8 @@ export const taskPageMetadata: Record<Exclude<TaskKey, 'comment' | 'org' | 'soci
     description: 'Browse classifieds, offers, notices, and time-sensitive posts across categories.',
   },
   image: {
-    title: 'Images and visual posts',
-    description: 'Explore image-led posts, galleries, and visual stories from across the platform.',
+    title: 'Images, galleries, and visual collections',
+    description: 'Explore image-led posts, creator galleries, and visual collections across the platform.',
   },
   profile: {
     title: 'Profiles and public pages',
@@ -153,16 +153,16 @@ export const taskIntroCopy: Record<
     ],
   },
   image: {
-    title: 'Image-led posts and visual stories',
+    title: 'Image-led posts, gallery drops, and visual collections',
     paragraphs: [
-      'Images take the lead in this section through galleries, visual posts, and story-led content where imagery carries the experience.',
-      'These posts connect with articles, listings, and other sections so visuals can act as entry points into deeper content.',
-      'Browse the latest visual updates, then continue into related stories or supporting pages for more context.',
+      'This section is tuned for image discovery first, with larger media surfaces, cleaner captions, and a stronger gallery rhythm than the rest of the platform.',
+      'Use it to move through recent uploads, themed collections, and creator-led posts without the clutter of a generic mixed-content feed.',
+      'Search, tags, and related links still connect the wider system, but the browsing experience stays anchored in imagery.',
     ],
     links: [
-      { label: 'Read articles', href: '/articles' },
-      { label: 'Explore listings', href: '/listings' },
-      { label: 'Open classifieds', href: '/classifieds' },
+      { label: 'Search the archive', href: '/search' },
+      { label: 'Create an account', href: '/register' },
+      { label: 'Learn about the platform', href: '/about' },
     ],
   },
   profile: {

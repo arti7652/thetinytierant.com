@@ -30,7 +30,7 @@ export function TaskImageCarousel({ images }: { images: string[] }) {
   if (!images.length) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border bg-muted">
+    <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#111722] shadow-[0_28px_90px_rgba(0,0,0,0.3)]">
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {images.map((src, index) => (
@@ -38,7 +38,7 @@ export function TaskImageCarousel({ images }: { images: string[] }) {
               <div className="relative aspect-[16/10] w-full">
                 <ContentImage
                   src={src}
-                  alt={`Gallery image ${index + 1} for verified business listing`}
+                  alt={`Gallery image ${index + 1}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 900px"
                   quality={78}
@@ -59,7 +59,7 @@ export function TaskImageCarousel({ images }: { images: string[] }) {
             variant="secondary"
             size="icon"
             aria-label="Previous image"
-            className="absolute left-4 top-1/2 -translate-y-1/2"
+            className="absolute left-4 top-1/2 -translate-y-1/2 border border-white/10 bg-white/[0.1] text-white hover:bg-white/[0.16]"
             onClick={() => emblaApi?.scrollPrev()}
             disabled={!canPrev}
           >
@@ -69,7 +69,7 @@ export function TaskImageCarousel({ images }: { images: string[] }) {
             variant="secondary"
             size="icon"
             aria-label="Next image"
-            className="absolute right-4 top-1/2 -translate-y-1/2"
+            className="absolute right-4 top-1/2 -translate-y-1/2 border border-white/10 bg-white/[0.1] text-white hover:bg-white/[0.16]"
             onClick={() => emblaApi?.scrollNext()}
             disabled={!canNext}
           >
